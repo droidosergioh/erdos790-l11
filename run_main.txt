@@ -1,0 +1,66 @@
+# g++ -std=c++17 -O3 -march=native -fopenmp levels.cpp -o levels ; ./levels K N
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+b297459bdcbd79dd77751035442c4a3b7f88d038acfc09f1dafc94fcb37b25af  levels.cpp
+dim 2: subspaces=1 alive=1 nodes=1 children=4 reported=0  t=0.0s
+dim 1: subspaces=4 alive=4 nodes=0 children=0 reported=0  t=0.0s
+K=3 N=4 RESULT: isolated solutions=0, families=0
+dim 3: subspaces=1 alive=1 nodes=8 children=72 reported=0  t=0.0s
+dim 2: subspaces=21 alive=19 nodes=140 children=585 reported=0  t=0.0s
+dim 1: subspaces=216 alive=182 nodes=1529 children=0 reported=111  t=0.0s
+K=4 N=6 RESULT: isolated solutions=8, families=0
+  -6 -5 -3 -2 -1 4 
+  -6 -4 -3 -2 -1 5 
+  -5 -4 -3 -2 1 2 
+  -5 -4 -2 -1 1 3 
+  -5 -1 1 2 3 4 
+  -4 -3 -2 -1 1 2 
+  -4 -2 -1 1 2 3 
+  -3 -2 -1 0 1 2 
+dim 3: subspaces=1 alive=1 nodes=6 children=72 reported=0  t=0.0s
+dim 2: subspaces=21 alive=19 nodes=106 children=585 reported=0  t=0.0s
+dim 1: subspaces=216 alive=182 nodes=967 children=0 reported=0  t=0.0s
+K=4 N=7 RESULT: isolated solutions=0, families=0
+dim 4: subspaces=1 alive=1 nodes=31 children=570 reported=0  t=0.0s
+dim 3: subspaces=61 alive=58 nodes=1818 children=19606 reported=0  t=0.3s
+dim 2: subspaces=5808 alive=5499 nodes=181851 children=855769 reported=0  t=18.1s
+dim 1: subspaces=199135 alive=189581 nodes=6526307 children=0 reported=0  t=73.1s
+K=5 N=11 RESULT: isolated solutions=0, families=0
+dim 4: subspaces=1 alive=1 nodes=53 children=571 reported=0  t=0.0s
+dim 3: subspaces=62 alive=59 nodes=3109 children=20022 reported=0  t=1.1s
+dim 2: subspaces=5844 alive=5535 nodes=299672 children=863431 reported=0  t=71.4s
+dim 1: subspaces=200575 alive=190994 nodes=10607837 children=0 reported=2255  t=299.3s
+K=5 N=10 RESULT: isolated solutions=34, families=0
+  -9 -8 -7 -6 -3 -2 -1 1 2 5 
+  -9 -7 -6 -5 -4 -3 -2 1 2 4 
+  -8 -7 -6 -5 -3 -2 -1 1 2 4 
+  -8 -7 -6 -4 -3 -2 1 2 4 5 
+  -8 -7 -6 -3 -2 -1 1 2 4 5 
+  -8 -7 -5 -4 -3 -2 -1 1 2 4 
+  -8 -7 -5 -4 -3 -2 -1 3 4 6 
+  -8 -6 -5 -4 -3 -2 -1 2 3 4 
+  -8 -6 -5 -4 -3 -2 -1 2 3 7 
+  -8 -6 -5 -4 -3 -2 1 2 3 4 
+  -8 -6 -5 -4 -3 -2 2 3 4 7 
+  -8 -5 -4 -3 -2 -1 2 3 4 7 
+  -8 -4 -3 -2 -1 1 2 4 5 7 
+  -8 -4 -3 -2 -1 2 3 4 5 6 
+  -8 -4 -3 -2 -1 2 3 4 5 7 
+  -8 -4 -3 -1 2 3 4 5 6 7 
+  -8 -4 -2 -1 1 2 3 4 6 7 
+  -8 -4 -2 -1 1 2 4 5 6 7 
+  -8 -4 -2 -1 2 3 4 5 6 7 
+  -8 -3 -2 -1 2 3 4 5 6 7 
+  -7 -6 -5 -4 -3 -2 -1 1 2 3 
+  -7 -6 -5 -4 -3 -2 -1 1 2 4 
+  -7 -6 -5 -4 -3 -2 -1 1 3 4 
+  -7 -6 -4 -3 -2 -1 1 3 4 5 
+  -7 -5 -4 -3 -2 -1 1 2 3 4 
+  -7 -5 -4 -3 -2 -1 2 3 4 6 
+  -7 -5 -3 -2 -1 1 2 3 4 6 
+  -7 -3 -2 -1 1 2 3 4 5 6 
+  -6 -5 -4 -3 -2 -1 1 2 3 4 
+  -6 -4 -3 -2 -1 0 1 2 3 4 
+  -6 -4 -3 -2 -1 0 1 2 4 5 
+  -6 -4 -3 -2 -1 1 2 3 4 5 
+  -6 -3 -2 -1 0 1 2 3 4 5 
+  -5 -4 -3 -2 -1 0 1 2 3 4 

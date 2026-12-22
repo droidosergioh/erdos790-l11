@@ -1,0 +1,575 @@
+% Standalone pdfLaTeX source. Run three times for all references.
+\documentclass[11pt,a4paper]{article}
+% Omit volatile pdfTeX metadata to make the output reproducible.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=25mm,top=23.5mm,bottom=23.5mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,labelsep=quad]{caption}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{accent}{HTML}{006861}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{xurl}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt,leftmargin=*}
+\setlength{\parskip}{1.2pt plus .6pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textfloatsep}{13pt}
+\setlength{\intextsep}{11pt}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Sum-free subsets of small sets of integers}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\articleTitle}{Sum-free subsets of small sets of integers}
+\hypersetup{pdftitle={\articleTitle},pdfauthor={Sergio Hernandez Lopez},pdfsubject={Additive combinatorics},
+pdfkeywords={Sum-free sets, Erdos problem 790, exhaustive search}}
+\newcommand{\articleByline}{Sergio Hernandez Lopez\\[2pt]{\small Accon Smart, Spain}\\[2pt]{\small ORCID: \href{https://orcid.org/0009-0005-5391-1259}{0009-0005-5391-1259}}}
+\newcommand{\articleDate}{22 December 2026}
+\begin{document}
+\thispagestyle{plain}
+{\centering\LARGE\bfseries\color{ink}\articleTitle\par}
+\vspace{8pt}
+{\centering\normalsize\articleByline\par}
+\vspace{2pt}
+{\centering\small\articleDate\par}
+\vspace{10pt}
+\begingroup\small
+\noindent\textbf{Abstract.}
+Call a finite set of integers sum-free if none of its elements is a sum
+of two or more distinct other elements. Let $l(n)$ be the largest $k$
+such that every set of $n$ integers has a sum-free subset of size $k$.
+Erd\H{o}s asked for the growth of $l(n)$. The values for $n\le10$ were
+known. We prove $l(n)=5$ for $11\le n\le16$. The lower bound $l(11)\ge5$
+is a statement about all integers. We reduce it to exhaustive searches
+through linear subspaces of $\QQ^2$, $\QQ^3$ and $\QQ^4$, which finish in
+about a minute. The upper bound comes from a set of $16$ integers without a
+sum-free subset of size six. We also show that, up to multiplication by
+nonzero rationals, exactly $34$ sets of ten integers have no sum-free
+subset of size five. The bound for eleven elements holds in every
+torsion-free abelian group.
+\par\medskip
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11B75. Secondary 11-04.\\
+\textbf{Keywords.} Sum-free set, Erd\H{o}s problem, exhaustive search, linear forms.
+\par\endgroup
+
+\section{Results}\label{s:main}
+
+A finite subset $S$ of an abelian group is \emph{sum-free} here if there
+are no $s\in S$ and $T\subseteq S\setminus\{s\}$ with $|T|\ge2$ and
+$s=\sum_{t\in T}t$. For integers we allow zero and negative elements. Let
+$l(n)$ be the largest $k$ such that every $n$-element set of integers has a
+sum-free $k$-element subset. Erd\H{o}s introduced this function
+in~\cite{E65}, returned to it in~\cite{E73}, and asked for its growth.
+Choi, Koml\'os and Szemer\'edi~\cite{CKS} studied the asymptotic
+question. It is Problem~790 in Bloom's collection~\cite{B}. A lower bound
+$l(n)\ge cn/(\log n)^2$, due to Korsky, has been announced together with
+a Lean formalization~\cite{K}. This paper concerns small $n$ only.
+
+The report~\cite{W} determines $l(n)$ for $n\le10$ and proves
+$4\le l(n)\le5$ for $11\le n\le14$. It leaves open whether every set of
+eleven integers has a sum-free subset of size five.
+
+\begin{theorem}\label{t:main}
+Every set of $11$ integers has a sum-free subset of size $5$.
+\end{theorem}
+
+\begin{proposition}\label{p:upper}
+The set
+\[
+A_{16}=\{-10,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,8,9\}
+\]
+has no sum-free subset of size $6$.
+\end{proposition}
+\begin{proof}
+This is a finite check of the $\binom{16}{6}=8008$ subsets, made by the
+script \texttt{extend.py} in~\cite{R}.
+\end{proof}
+
+\begin{corollary}\label{c:values}
+$l(n)=5$ for $11\le n\le16$.
+\end{corollary}
+\begin{proof}
+The function $l$ is non-decreasing.
+\end{proof}
+
+Together with the values for $n\le10$ from~\cite{W} this gives
+\begin{center}\small
+\begin{tabular}{@{}c|ccccc@{}}
+$n$ & $1$ & $2$--$3$ & $4$--$6$ & $7$--$10$ & $11$--$16$\\\hline
+$l(n)$ & $1$ & $2$ & $3$ & $4$ & $5$
+\end{tabular}
+\end{center}
+Our computations confirm the earlier values. The lower bounds are
+Lemma~\ref{l:chain}, and the upper bounds come from $\{-1,0,1\}$ and the sets of
+six and ten integers in Section~\ref{s:run}.
+
+\begin{remark}\label{r:tri}
+Let $m(k)$ be the largest size of a set of integers without a sum-free
+subset of size $k$. The table says $m(2)=1$, $m(3)=3$, $m(4)=6$ and
+$m(5)=10$. These are the numbers $k(k-1)/2$. The pattern stops here,
+because Proposition~\ref{p:upper} gives $m(6)\ge16$. We do not know
+$m(6)$. No rational number can be added to $A_{16}$ without creating a
+sum-free subset of size $6$, see Section~\ref{s:run}.
+\end{remark}
+
+The extremal sets for $k=5$ can be listed.
+
+\begin{theorem}\label{t:ten}
+Up to multiplication by a nonzero rational number there are exactly $34$
+sets of ten integers without a sum-free subset of size $5$. They are
+listed in Table~\ref{tab:ten}.
+\end{theorem}
+
+Both theorems and Proposition~\ref{p:upper} are computer-assisted.
+Sections~\ref{s:forms} and~\ref{s:search} give the reduction to a finite
+search and prove that the search is exhaustive. Section~\ref{s:prog}
+relates it to the program. Section~\ref{s:run} reports the computation and
+Section~\ref{s:checks} the checks made on it.
+
+\begin{corollary}\label{c:group}
+Every set of $11$ elements of a torsion-free abelian group has a sum-free
+subset of size $5$.
+\end{corollary}
+\begin{proof}
+Let $A$ be the set. It generates a free abelian group of finite rank
+$m\ge1$, which we identify with $\ZZ^m$. For large $M$ the homomorphism
+$\varphi\colon\ZZ^m\to\ZZ$,
+$\varphi(x)=x_1+Mx_2+\dots+M^{m-1}x_m$, does not vanish on any of the
+finitely many nonzero differences of elements of $A$, because its value at each
+of them is a nonzero polynomial in $M$. So $\varphi$ is
+injective on $A$. By Theorem~\ref{t:main} there is $C\subseteq A$ with
+$|C|=5$ and $\varphi(C)$ sum-free. Suppose $c=\sum_{t\in T}t$ with $c\in C$,
+$T\subseteq C\setminus\{c\}$ and $|T|\ge2$. By injectivity $\varphi(T)$ has
+$|T|$ elements and does not contain $\varphi(c)$. Then
+$\varphi(c)=\sum_{s\in\varphi(T)}s$ contradicts the choice of $C$. Hence $C$
+is sum-free.
+\end{proof}
+
+\section{Linear forms}\label{s:forms}
+
+Call a set \emph{$k$-bad} if it has no sum-free subset of size $k$. Every
+subset of a $k$-bad set is $k$-bad. We work with finite sets of rational
+numbers. This changes nothing, because multiplication by a nonzero rational
+preserves sums and distinctness, and a common denominator can be cleared.
+
+\begin{lemma}\label{l:forms}
+Let $B=\{b_1,\dots,b_D\}$ be a sum-free set of $D$ elements and let
+$x\notin B$. Then $B\cup\{x\}$ is not sum-free if and only if one of the
+following holds for some $I\subseteq\{1,\dots,D\}$ and some
+$j\in\{1,\dots,D\}$:
+\[
+x=\sum_{i\in I}b_i\quad(|I|\ge2)
+\qquad\text{or}\qquad
+x=b_j-\sum_{i\in I}b_i\quad(I\ne\varnothing,\ j\notin I).
+\]
+\end{lemma}
+\begin{proof}
+Suppose some element of $B\cup\{x\}$ is a sum of at least two distinct
+others. This equation involves $x$ because $B$ is sum-free. If $x$ is the
+sum, we are in the first case. Otherwise $b_j=x+\sum_{i\in I}b_i$ with
+$j\notin I$, and $I\ne\varnothing$ because there are at least two summands.
+Conversely, each of the two equations writes an element of $B\cup\{x\}$ as a
+sum of at least two others. The summands are distinct from each other and from the sum, because
+$b_1,\dots,b_D$ are distinct, $x\notin B$ and $j\notin I$.
+\end{proof}
+
+Let $\cF_D$ be the set of linear forms on $\QQ^D$ given by the right-hand
+sides in Lemma~\ref{l:forms}. For $D=4$ it has $11+28=39$ elements. Let
+$\cG_D$ be the union of $\cF_D$ and the $D$ coordinate forms.
+
+A \emph{relation} of a finite set $Q$ is an expression
+$q-\sum_{t\in T}t$ with $q\in Q$, $T\subseteq Q\setminus\{q\}$ and
+$|T|\ge2$. If $|Q|=5$, there are $5(6+4+1)=55$ of them. A set $Q$ of numbers
+fails to be sum-free exactly when one of its relations is zero. We use the
+same word when the elements of $Q$ are linear forms. Then each relation is a
+linear form as well.
+
+From now on fix $k\ge3$ and $N\ge k$, and put $D=k-1$. A \emph{witness} for
+$(k,N)$ is a pair $(A,b)$ in which $A$ is a $k$-bad set of $N$ rational
+numbers and $b=(b_1,\dots,b_D)$ lists the elements of a sum-free $D$-element
+subset of $A$. Every element of $A$ is the value at $b$ of a form in $\cG_D$.
+Indeed for $x\in A\setminus\{b_1,\dots,b_D\}$ the set $\{b_1,\dots,b_D,x\}$
+has $k$ elements and is not sum-free, so Lemma~\ref{l:forms} applies.
+
+\begin{lemma}\label{l:chain}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If there is no witness for $(3,4)$, every set of at least $4$ integers
+has a sum-free subset of size $3$.
+\item If moreover there is no witness for $(4,7)$, every set of at least $7$
+integers has a sum-free subset of size $4$.
+\item If moreover there is no witness for $(5,11)$, every set of at least
+$11$ integers has a sum-free subset of size $5$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+It suffices to consider sets of size exactly $4$, $7$ and $11$. Every set of
+two numbers is sum-free. So a $3$-bad set of size $4$ would give a witness for
+$(3,4)$. By (a) a $4$-bad set of size $7$ has a sum-free subset of size $3$
+and would give a witness for $(4,7)$. By (b) a $5$-bad set of size $11$ has a
+sum-free subset of size $4$ and would give a witness for $(5,11)$.
+\end{proof}
+
+\section{The search}\label{s:search}
+
+Let $V\subseteq\QQ^D$ be a linear subspace. We restrict the forms in $\cG_D$
+to $V$ and identify those that agree on $V$. A $k$-element set $Q$ of forms
+on $V$ is \emph{identically bad} if one of its relations vanishes on all of
+$V$.
+
+\smallskip
+\noindent\textbf{Procedure on $V$.} If two coordinate forms agree on $V$,
+or if a relation among the coordinate forms vanishes on $V$, discard $V$.
+Otherwise fix an order of the distinct forms on $V$ other than the
+coordinate forms. A state consists of a set $P$ of forms, which contains the
+coordinate forms, and an ordered list $R$ of candidates, disjoint from $P$.
+Initially $P$ is the set of coordinate forms and $R$ contains all other
+forms. In a state $(P,R)$, for each $f\in R$ in turn, put $P'=P\cup\{f\}$ and
+go through the candidates $g$ after $f$.
+\begin{itemize}
+\item If every $k$-element subset of $P'\cup\{g\}$ containing $g$ is
+identically bad, keep $g$.
+\item Otherwise choose one such subset $Q$ that is not identically bad.
+Add the subspaces $V\cap\ker r$ to a queue, for all relations $r$ of $Q$,
+and drop $g$ for this $P'$.
+\end{itemize}
+Let $R'$ be the sublist of the candidates kept. If $|P'|=N$, report $P'$. If
+$|P'|<N$ and $|P'|+|R'|\ge N$, continue with the state $(P',R')$.
+\smallskip
+
+There are finitely many forms on $V$, hence finitely many states and queued
+subspaces. No relation of the chosen $Q$ vanishes on $V$, so every queued
+subspace has dimension $\dim V-1$. The \emph{search} starts with $\QQ^D$ in
+the queue and applies the procedure to each queued subspace of positive dimension
+until none is left. It is finite.
+
+\begin{proposition}\label{p:complete}
+Suppose there is a witness $(A,b)$ for $(k,N)$ with $b\in V$. Then the
+procedure on $V$ either reports a set of $N$ forms whose values at $b$ are
+the elements of $A$, or it queues a subspace that contains $b$.
+\end{proposition}
+\begin{proof}
+The numbers $b_i$ are distinct and form a sum-free set, so $V$ is not
+discarded. For each $a\in A$ choose a form in $\cG_D$ with value $a$ at
+$b$, taking the coordinate forms for the $b_i$. Forms chosen for different
+elements have different values at $b$, so their restrictions to $V$ are
+different. Let $\widehat A$ be the set of these $N$ restrictions.
+
+Assume that no queued subspace contains $b$. We follow states with
+$P\subseteq\widehat A\subseteq P\cup R$. The initial state has this
+property, and $|P|=D<N$. Consider any state with this property and $|P|<N$.
+As $P$ and $R$ are disjoint, $R$ contains an element of $\widehat A$. Let $f$
+be the first one, and let $g$ be any element of $\widehat A$ after $f$ in $R$. If
+$g$ were
+dropped for $P'=P\cup\{f\}$, the chosen set $Q$ would be contained in
+$\widehat A$. Different elements of $\widehat A$ have different values at $b$, so the
+values of $Q$ form a $k$-element subset of $A$, which is not sum-free. So some relation $r$ of $Q$ vanishes at $b$, and
+$V\cap\ker r$ was queued and contains $b$, a contradiction. Hence all
+elements of $\widehat A$ after $f$ are kept, and
+$P'\subseteq\widehat A\subseteq P'\cup R'$. If $|P'|=N$, then
+$P'=\widehat A$ is reported. Otherwise $|P'|+|R'|\ge N$, and the procedure
+continues with $(P',R')$, which has the same property. The size of $P$ grows
+by one each time, so $\widehat A$ is reported.
+\end{proof}
+
+\begin{corollary}\label{c:search}
+If the search for $(k,N)$ reports nothing, there is no witness for
+$(k,N)$. If it reports only on lines, then for every witness $(A,b)$ the
+set $A$ is a nonzero rational multiple of the set of values of a reported set
+of forms at any nonzero point of its line.
+\end{corollary}
+\begin{proof}
+Let $(A,b)$ be a witness. Its $D\ge2$ coordinates are distinct, so $b\ne0$ and
+every subspace containing $b$ has positive dimension. Start with $V=\QQ^D$ and
+apply Proposition~\ref{p:complete} repeatedly. The dimension drops each time,
+so eventually a set of forms with values $A$ at $b$ is reported on some
+subspace containing $b$. If this subspace is a line, it is $\QQ b$, and the
+values at another nonzero point are a nonzero multiple of $A$.
+\end{proof}
+
+\begin{lemma}\label{l:converse}
+Let a set $P$ of $N$ forms be reported on a line $\QQ b$ with $b\ne0$. Then its
+values at $b$ form a $k$-bad set of $N$ numbers.
+\end{lemma}
+\begin{proof}
+Different forms on the line have different values at $b$. Let $Q$ be a
+$k$-element subset of $P$. If $Q$ contains at least two forms that are not
+coordinate forms, let $g$ be the last of them in the order of $R$. Forms are added
+in this order. When the last but one was added, the set $P'$ contained
+$Q\setminus\{g\}$, and $g$ was tested against $P'$ and kept. So $Q$ is identically
+bad. Otherwise $Q$ consists of the $D$ coordinate forms and one
+form of $\cF_D$. Since the line was not discarded, the $b_i$ are distinct and
+form a sum-free set, and the values of $Q$ are not sum-free by
+Lemma~\ref{l:forms}.
+\end{proof}
+
+\section{The program}\label{s:prog}
+
+The program \texttt{levels.cpp} runs this search for $3\le k\le5$, one
+dimension at a time, with the following reductions. None of them affects
+Corollary~\ref{c:search} or Lemma~\ref{l:converse}. For the lemma it is enough
+that every reported set has passed the tests in the procedure. Skipping
+subspaces, deleting candidates and stopping loops early do not change this.
+
+\medskip\noindent\emph{Symmetry.} If a permutation $\sigma$ of the coordinates is
+applied to a witness $(A,b)$, then $(A,\sigma b)$ is a witness with the same
+$A$. Therefore only one subspace from each orbit of the symmetric group is
+kept. If $b$ lies in a queued subspace $W$ and $\sigma W$ is kept instead, the
+argument for Corollary~\ref{c:search} continues with the witness
+$(A,\sigma b)$ and the subspace $\sigma W$. To recognize orbits, the program
+computes the Pl\"ucker coordinates of all images of $W$, divides each vector by
+its greatest common divisor, makes its first nonzero entry positive, and takes
+the lexicographically smallest one. Pl\"ucker coordinates up to a nonzero common factor
+determine a subspace, so two subspaces get the same label exactly when they are
+in the same orbit.
+
+\medskip\noindent\emph{Few forms.} If fewer than $N$ distinct forms remain on $V$,
+then $V$ contains no point $b$ of a witness, and $V$ is skipped.
+
+\medskip\noindent\emph{Choice of $Q$.} If several sets $Q$ are available, the
+program takes one with the fewest distinct subspaces $V\cap\ker r$ that are not
+yet queued from $V$. Subspaces already queued from $V$ are not queued again.
+
+\medskip\noindent\emph{Lines.} Let $\dim V=1$ and let $(A,b)$ be a witness with
+$V=\QQ b$. A relation that vanishes at $b$ vanishes on $V$. So every
+$k$-element subset of $\widehat A$ is identically bad, and nothing needs to be
+queued. Call two forms $f,g$ outside the coordinate forms compatible if every
+$k$-element subset of the coordinate forms together with $f$ and $g$ that
+contains both is identically bad. The subsets containing only one of them are
+always identically bad, by the definition of $\cF_D$. The $N-D$ forms of $\widehat A$ outside the
+coordinate forms are pairwise compatible. The program repeatedly deletes forms
+with fewer than $N-D-1$ compatible partners, which never removes a form of
+$\widehat A$. It also stops a loop when too few candidates are left to reach
+$N$ forms.
+
+\medskip\noindent\emph{Subspaces.} A subspace $V$ of dimension $d$ is stored as an
+integer $D\times d$ matrix whose columns $c_1,\dots,c_d$ are a basis of $V$ over
+$\QQ$. A form $r$ on $V$ has the coefficients $r_i=r(c_i)$. If $r_j\ne0$, the
+section $V\cap\ker r$ is spanned by the columns
+$(r_jc_i-r_ic_j)/\gcd(r_i,r_j)$ for $i\ne j$. They are independent, since each
+involves its own $c_i$. Each column is divided by the greatest common divisor of
+its entries. Then a column $c_a$ is replaced by $c_a\pm c_b$ with $b\ne a$ as long
+as this makes its Euclidean length smaller. This terminates, preserves the span
+and keeps the entries small.
+
+\medskip\noindent\emph{Arithmetic.} All arithmetic is on integers, in signed types
+of $32$ and $64$ bits. A form on $V$ with coefficients $v_1,\dots,v_d$ is packed
+into the $64$-bit integer $\sum_iv_i2^{15(d-i)}$. For $d\ge2$ the program aborts if
+some $|v_i|\ge2^{11}$. This never happened in the runs below. So on every
+subspace of dimension $d\ge2$ that is not discarded, the entries of the matrix and
+the coefficients of all forms are at most $2047$ in absolute value. Relations and
+sections are computed only for such subspaces. All bounds below are for absolute
+values.
+\begin{itemize}
+\item Let $d\ge2$. The coefficients of a relation of at most five forms are at most
+$5\cdot2047<2^{14}$. If the packed value of a relation is zero, reduction modulo
+$2^{15}$ shows that its last coefficient is zero, and by repetition all are. The
+program tests whether twice a packed form equals the sum of the packed forms of a
+subset containing it. This holds exactly when the corresponding relation vanishes
+on $V$. Packed forms are below $2^{56}$ and the sums are below $2^{59}$.
+\item Let $d=3$. The entries of a section are at most
+$M=2\cdot5\cdot2047^2<4.2\cdot10^7$ before its columns are shortened. A column has at most
+four entries, so its length is at most $2M$. Shortening does not increase
+lengths, so all later entries are at most $2M$. A sum or difference of two columns
+has entries at most $4M<1.7\cdot10^8<2^{31}$ and squared length at most
+$4(4M)^2<2^{63}$. The $2\times2$ minors are at most $2(2M)^2<2^{63}$.
+\item Let $d=4$. Then $V=\QQ^4$, and the columns of a section have two nonzero entries, each at
+most $5$. Their length is at most $\sqrt{50}$, so all later entries are at most
+$7$ and the $3\times3$ minors are at most $6\cdot7^3$.
+\item Let $d=2$. A section is a line with a single column, and its entries are at most $M$. The
+forms on it have values at most $4M<2^{31}$. For $d=1$ these values are used
+without packing, and sums of five of them are far below $2^{63}$.
+\end{itemize}
+The case $k=3,4$ is similar with smaller numbers. Hence no overflow occurs.
+
+\section{The computation}\label{s:run}
+
+Table~\ref{tab:run} shows the runs. Nothing was reported for $(3,4)$, $(4,7)$
+and $(5,11)$. By Corollary~\ref{c:search} there are no witnesses, and
+Theorem~\ref{t:main} follows from Lemma~\ref{l:chain}.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+$(k,N)$ & $\dim V$ & subspaces & not discarded & states & reported\\
+\midrule
+$(3,4)$ & 2 & 1 & 1 & 1 & 0\\
+ & 1 & 4 & 4 & 0 & 0\\
+\addlinespace
+$(4,7)$ & 3 & 1 & 1 & 6 & 0\\
+ & 2 & 21 & 19 & 106 & 0\\
+ & 1 & 216 & 182 & 967 & 0\\
+\addlinespace
+$(5,11)$ & 4 & 1 & 1 & 31 & 0\\
+ & 3 & 61 & 58 & 1\,818 & 0\\
+ & 2 & 5\,808 & 5\,499 & 181\,851 & 0\\
+ & 1 & 199\,135 & 189\,581 & 6\,526\,307 & 0\\
+\addlinespace
+$(4,6)$ & 3 & 1 & 1 & 8 & 0\\
+ & 2 & 21 & 19 & 140 & 0\\
+ & 1 & 216 & 182 & 1\,529 & 111\\
+\addlinespace
+$(5,10)$ & 4 & 1 & 1 & 53 & 0\\
+ & 3 & 62 & 59 & 3\,109 & 0\\
+ & 2 & 5\,844 & 5\,535 & 299\,672 & 0\\
+ & 1 & 200\,575 & 190\,994 & 10\,607\,837 & 2\,255\\
+\bottomrule
+\end{tabular}
+\caption{Runs of \texttt{levels.cpp}. Subspaces are counted up to symmetry.
+States include the reported ones and are counted after the reductions of
+Section~\ref{s:prog}, so a subspace that is not discarded may have none. The run for $(5,11)$ took $73$ seconds
+with four threads. The counts do not depend on the number of
+threads.}\label{tab:run}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{t:ten}]
+By the runs for $(3,4)$ and $(4,7)$, Corollary~\ref{c:search} and
+Lemma~\ref{l:chain}, every set of ten integers has a sum-free subset of size $4$. So each $5$-bad set of size $10$
+belongs to a witness for $(5,10)$. The search for $(5,10)$ reports only on
+lines. By Corollary~\ref{c:search} and Lemma~\ref{l:converse}, the $5$-bad sets
+of ten integers are exactly the sets of integers that are nonzero rational
+multiples of the sets of values reported. After division
+by the greatest common divisor, and up to sign, these are the $34$ sets in
+Table~\ref{tab:ten}. They are pairwise inequivalent, because each has greatest
+common divisor $1$ and no one is the negative of another.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{tabular}{@{}l@{\qquad}l@{}}
+\toprule
+$-9,\,-8,\,-7,\,-6,\,-3,\,-2,\,-1,\,1,\,2,\,5$ & $-8,\,-4,\,-2,\,-1,\,1,\,2,\,4,\,5,\,6,\,7$\\
+$-9,\,-7,\,-6,\,-5,\,-4,\,-3,\,-2,\,1,\,2,\,4$ & $-8,\,-4,\,-2,\,-1,\,2,\,3,\,4,\,5,\,6,\,7$\\
+$-8,\,-7,\,-6,\,-5,\,-3,\,-2,\,-1,\,1,\,2,\,4$ & $-8,\,-3,\,-2,\,-1,\,2,\,3,\,4,\,5,\,6,\,7$\\
+$-8,\,-7,\,-6,\,-4,\,-3,\,-2,\,1,\,2,\,4,\,5$ & $-7,\,-6,\,-5,\,-4,\,-3,\,-2,\,-1,\,1,\,2,\,3$\\
+$-8,\,-7,\,-6,\,-3,\,-2,\,-1,\,1,\,2,\,4,\,5$ & $-7,\,-6,\,-5,\,-4,\,-3,\,-2,\,-1,\,1,\,2,\,4$\\
+$-8,\,-7,\,-5,\,-4,\,-3,\,-2,\,-1,\,1,\,2,\,4$ & $-7,\,-6,\,-5,\,-4,\,-3,\,-2,\,-1,\,1,\,3,\,4$\\
+$-8,\,-7,\,-5,\,-4,\,-3,\,-2,\,-1,\,3,\,4,\,6$ & $-7,\,-6,\,-4,\,-3,\,-2,\,-1,\,1,\,3,\,4,\,5$\\
+$-8,\,-6,\,-5,\,-4,\,-3,\,-2,\,-1,\,2,\,3,\,4$ & $-7,\,-5,\,-4,\,-3,\,-2,\,-1,\,1,\,2,\,3,\,4$\\
+$-8,\,-6,\,-5,\,-4,\,-3,\,-2,\,-1,\,2,\,3,\,7$ & $-7,\,-5,\,-4,\,-3,\,-2,\,-1,\,2,\,3,\,4,\,6$\\
+$-8,\,-6,\,-5,\,-4,\,-3,\,-2,\,1,\,2,\,3,\,4$ & $-7,\,-5,\,-3,\,-2,\,-1,\,1,\,2,\,3,\,4,\,6$\\
+$-8,\,-6,\,-5,\,-4,\,-3,\,-2,\,2,\,3,\,4,\,7$ & $-7,\,-3,\,-2,\,-1,\,1,\,2,\,3,\,4,\,5,\,6$\\
+$-8,\,-5,\,-4,\,-3,\,-2,\,-1,\,2,\,3,\,4,\,7$ & $-6,\,-5,\,-4,\,-3,\,-2,\,-1,\,1,\,2,\,3,\,4$\\
+$-8,\,-4,\,-3,\,-2,\,-1,\,1,\,2,\,4,\,5,\,7$ & $-6,\,-4,\,-3,\,-2,\,-1,\,0,\,1,\,2,\,3,\,4$\\
+$-8,\,-4,\,-3,\,-2,\,-1,\,2,\,3,\,4,\,5,\,6$ & $-6,\,-4,\,-3,\,-2,\,-1,\,0,\,1,\,2,\,4,\,5$\\
+$-8,\,-4,\,-3,\,-2,\,-1,\,2,\,3,\,4,\,5,\,7$ & $-6,\,-4,\,-3,\,-2,\,-1,\,1,\,2,\,3,\,4,\,5$\\
+$-8,\,-4,\,-3,\,-1,\,2,\,3,\,4,\,5,\,6,\,7$ & $-6,\,-3,\,-2,\,-1,\,0,\,1,\,2,\,3,\,4,\,5$\\
+$-8,\,-4,\,-2,\,-1,\,1,\,2,\,3,\,4,\,6,\,7$ & $-5,\,-4,\,-3,\,-2,\,-1,\,0,\,1,\,2,\,3,\,4$\\
+\bottomrule
+\end{tabular}
+\caption{The $34$ sets of ten integers without a sum-free subset of size
+five, up to multiplication by a nonzero rational number.}\label{tab:ten}
+\end{table}
+
+By the run for $(3,4)$ every set of six integers has a sum-free subset of size $3$.
+The search for $(4,6)$ also reports only on lines. In the same way it gives exactly
+eight sets of six integers without a sum-free subset of size $4$, up to
+multiplication by nonzero rationals:
+\[
+\begin{array}{ll}
+\{-6,-5,-3,-2,-1,4\}, & \{-6,-4,-3,-2,-1,5\},\\
+\{-5,-4,-3,-2,1,2\}, & \{-5,-4,-2,-1,1,3\},\\
+\{-5,-1,1,2,3,4\}, & \{-4,-3,-2,-1,1,2\},\\
+\{-4,-2,-1,1,2,3\}, & \{-3,-2,-1,0,1,2\}.
+\end{array}
+\]
+
+\begin{remark}
+The sets listed in Table~\ref{tab:ten} have some common features. All entries are at most $9$ in
+absolute value. Every set has at least three negative and at least three positive
+elements, and contains $x$ and $-x$ for at least two values $x>0$. Every
+set contains $2$ or $-2$. Only four of the sets contain $0$. The number of
+sum-free subsets of size $4$ ranges from $43$ to $84$.
+\end{remark}
+
+Suppose a $k$-bad set contains a sum-free subset of size $k-1$. By
+Lemma~\ref{l:forms} the rational numbers that extend it to a larger $k$-bad set lie
+in a finite list, computed from that subset. The set $A_{16}$ contains the sum-free
+set $\{-10,2,5,8,9\}$. The check of the resulting list in \texttt{extend.py} shows
+that no rational number can be added to $A_{16}$ without creating a sum-free subset
+of size $6$. A randomized search in intervals up to
+$[-26,26]$ found many $6$-bad sets of size $16$ and none of size $17$. This is
+no evidence that $l(17)=6$.
+
+\section{Checks}\label{s:checks}
+
+\begin{itemize}
+\item \emph{Other programs.} Four further programs, written separately,
+also find no $5$-bad set of size $11$. One of them uses a different
+reduction. Since every set of seven integers has a sum-free subset of
+size $4$, the complement of the first sum-free subset $B$ in $A$ contains a second
+one. By Lemma~\ref{l:forms} it is given by four forms in $\cF_4$. Up to the
+permutations of $B$ there are $3522$ choices that are not excluded at once, and
+the search starts from them. All programs
+use Lemma~\ref{l:forms}.
+\item \emph{Completeness on known sets.} The proof of Corollary~\ref{c:search}
+predicts more than the list of bad sets. Each bad set $A$ must be found from
+every sum-free $D$-element subset of $A$. Up to scaling there are
+$111$ such pairs for $(4,6)$ and $2197$ for $(5,10)$, computed directly from the
+bad sets found by brute force in $\{-40,\dots,40\}$ and $\{-20,\dots,20\}$. All of
+them were found. The $2255$ reports in Table~\ref{tab:run} are these $2197$ pairs
+and $58$ repetitions. If the sum-free subset is symmetric about $0$, both $A$ and
+$-A$ are reported on the same line. Several programs with
+deliberate errors produce the right list of sets but fail this test.
+\item \emph{Brute force.} Among subsets of $\{-24,\dots,24\}$ the $5$-bad
+sets of size $10$ are, up to scaling, the same $34$ sets.
+\item \emph{Extension.} None of the $34$ sets can be extended to a $5$-bad set
+of size $11$. By Theorem~\ref{t:ten} this gives Theorem~\ref{t:main} again.
+\end{itemize}
+
+The programs, logs and a script that repeats these checks are available
+at~\cite{R}. The proof has not been formalized in a proof assistant.
+
+\section*{Research and computational assistance}
+The author directed the project. Claude Code (Claude Opus 5.6)
+contributed the proof, software and writing. OpenAI Codex (GPT-6.2-Sol)
+and Gemini 4 Neon each contributed one of the independent programs and
+mathematical critiques.
+The author takes full responsibility for the content of this paper.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt plus 1pt}
+\bibitem{B}
+T.~F.~Bloom, \emph{Erd\H{o}s Problem \#790},
+\url{https://www.erdosproblems.com/790}.
+\bibitem{CKS}
+S.~L.~G.~Choi, J.~Koml\'os and E.~Szemer\'edi,
+\href{https://doi.org/10.1090/S0002-9947-1975-0376594-1}{\emph{On sum-free subsequences}},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{212} (1975), 307--313.
+\bibitem{E65}
+P.~Erd\H{o}s, \emph{Extremal problems in number theory},
+Proc.\ Sympos.\ Pure Math.\ \textbf{8}, Amer.\ Math.\ Soc., 1965, 181--189.
+\bibitem{E73}
+P.~Erd\H{o}s, \emph{Problems and results on combinatorial number theory},
+in: A Survey of Combinatorial Theory, North-Holland, 1973, 117--138.
+\bibitem{K}
+J.~Kohlmeyer and L.~Kruer, \emph{Lean formalization of Korsky's bound for
+Erd\H{o}s Problem 790} (2026),
+\url{https://github.com/JENW1N/erdos790-lean}.
+\bibitem{R}
+S.~Hernandez Lopez, \emph{Programs and logs for this paper} (2026),
+\url{https://github.com/droidosergioh/erdos790-l11}.
+\bibitem{W}
+Erd\H{o}s Problem a Day, \emph{Erd\H{o}s Problem \#790: working report} (28 July 2026),
+\url{https://erdosproblemaday.com/report/790}.
+\end{thebibliography}
+\end{document}
