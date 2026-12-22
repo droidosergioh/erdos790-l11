@@ -57,9 +57,10 @@ pdfkeywords={Sum-free sets, Erdos problem 790, exhaustive search}}
 Call a finite set of integers sum-free if none of its elements is a sum
 of two or more distinct other elements. Let $l(n)$ be the largest $k$
 such that every set of $n$ integers has a sum-free subset of size $k$.
-Erd\H{o}s asked for the growth of $l(n)$. The values for $n\le10$ were
-known. We prove $l(n)=5$ for $11\le n\le16$. The lower bound $l(11)\ge5$
-is a statement about all integers. We reduce it to exhaustive searches
+Erd\H{o}s asked for the growth of $l(n)$. We prove $l(n)=5$ for $11\le n\le16$. The same values were obtained independently and slightly earlier, by a
+different method, by jartox11. The
+lower bound $l(11)\ge5$ concerns all sets of eleven integers, without a bound on the absolute
+values of their elements. We reduce it to exhaustive searches
 through linear subspaces of $\QQ^2$, $\QQ^3$ and $\QQ^4$, which finish in
 about a minute. The upper bound comes from a set of $16$ integers without a
 sum-free subset of size six. We also show that, up to multiplication by
@@ -81,12 +82,19 @@ sum-free $k$-element subset. Erd\H{o}s introduced this function
 in~\cite{E65}, returned to it in~\cite{E73}, and asked for its growth.
 Choi, Koml\'os and Szemer\'edi~\cite{CKS} studied the asymptotic
 question. It is Problem~790 in Bloom's collection~\cite{B}. A lower bound
-$l(n)\ge cn/(\log n)^2$, due to Korsky, has been announced together with
-a Lean formalization~\cite{K}. This paper concerns small $n$ only.
+$l(n)\ge cn/(\log n)^2$ for some $c>0$ and all $n\ge2$, due to Korsky, has been announced
+together with a Lean formalization~\cite{K}. An upper bound of the same order is claimed
+in~\cite{G}. We have not checked it. This paper concerns small $n$ only.
 
 The report~\cite{W} determines $l(n)$ for $n\le10$ and proves
 $4\le l(n)\le5$ for $11\le n\le14$. It leaves open whether every set of
-eleven integers has a sum-free subset of size five.
+eleven integers has a sum-free subset of size five. This was first answered by
+jartox11~\cite{J}, whose submission of 21 December 2026 proves that every set of eleven
+real numbers has such a subset, by a search through polyhedral cones, and gives a set
+of $16$ integers without a sum-free subset of size six. So Theorem~\ref{t:main} and
+Corollary~\ref{c:values} are due to~\cite{J}. We found them independently and learned of~\cite{J}
+after posting the first version of this paper. Our proof uses a different search.
+Theorem~\ref{t:ten} is not in~\cite{J}.
 
 \begin{theorem}\label{t:main}
 Every set of $11$ integers has a sum-free subset of size $5$.
@@ -118,17 +126,19 @@ $n$ & $1$ & $2$--$3$ & $4$--$6$ & $7$--$10$ & $11$--$16$\\\hline
 $l(n)$ & $1$ & $2$ & $3$ & $4$ & $5$
 \end{tabular}
 \end{center}
-Our computations confirm the earlier values. The lower bounds are
-Lemma~\ref{l:chain}, and the upper bounds come from $\{-1,0,1\}$ and the sets of
-six and ten integers in Section~\ref{s:run}.
+Our computations confirm the earlier values. For $n\le3$ the values are immediate from
+$\{-1,0,1\}$. For $4\le n\le10$ the lower bounds follow from Lemma~\ref{l:chain},
+Corollary~\ref{c:search} and Table~\ref{tab:run}, and the upper bounds from the sets of six and
+ten integers in Section~\ref{s:run}.
 
 \begin{remark}\label{r:tri}
 Let $m(k)$ be the largest size of a set of integers without a sum-free
 subset of size $k$. The table says $m(2)=1$, $m(3)=3$, $m(4)=6$ and
 $m(5)=10$. These are the numbers $k(k-1)/2$. The pattern stops here,
 because Proposition~\ref{p:upper} gives $m(6)\ge16$. We do not know
-$m(6)$. No rational number can be added to $A_{16}$ without creating a
-sum-free subset of size $6$, see Section~\ref{s:run}.
+$m(6)$. A heuristic local search described in Section~\ref{s:run} found no set of size $17$
+without a sum-free subset of size $6$. No rational number can be added to $A_{16}$ without creating a
+sum-free subset of size $6$; see Section~\ref{s:run}.
 \end{remark}
 
 The extremal sets for $k=5$ can be listed.
@@ -335,8 +345,8 @@ $A$. Therefore only one subspace from each orbit of the symmetric group is
 kept. If $b$ lies in a queued subspace $W$ and $\sigma W$ is kept instead, the
 argument for Corollary~\ref{c:search} continues with the witness
 $(A,\sigma b)$ and the subspace $\sigma W$. To recognize orbits, the program
-computes the Pl\"ucker coordinates of all images of $W$, divides each vector by
-its greatest common divisor, makes its first nonzero entry positive, and takes
+computes the Pl\"ucker coordinates of all these images of $W$, divides each vector by
+the greatest common divisor of its entries, makes its first nonzero entry positive, and takes
 the lexicographically smallest one. Pl\"ucker coordinates up to a nonzero common factor
 determine a subspace, so two subspaces get the same label exactly when they are
 in the same orbit.
@@ -366,39 +376,45 @@ $\QQ$. A form $r$ on $V$ has the coefficients $r_i=r(c_i)$. If $r_j\ne0$, the
 section $V\cap\ker r$ is spanned by the columns
 $(r_jc_i-r_ic_j)/\gcd(r_i,r_j)$ for $i\ne j$. They are independent, since each
 involves its own $c_i$. Each column is divided by the greatest common divisor of
-its entries. Then a column $c_a$ is replaced by $c_a\pm c_b$ with $b\ne a$ as long
-as this makes its Euclidean length smaller. This terminates, preserves the span
+its entries. Then a column $u$ of the section is replaced by $u\pm v$, where $v$ is another column, as
+long as this makes its Euclidean length smaller. This terminates, preserves the span
 and keeps the entries small.
 
-\medskip\noindent\emph{Arithmetic.} All arithmetic is on integers, in signed types
-of $32$ and $64$ bits. A form on $V$ with coefficients $v_1,\dots,v_d$ is packed
-into the $64$-bit integer $\sum_iv_i2^{15(d-i)}$. For $d\ge2$ the program aborts if
-some $|v_i|\ge2^{11}$. This never happened in the runs below. So on every
-subspace of dimension $d\ge2$ that is not discarded, the entries of the matrix and
-the coefficients of all forms are at most $2047$ in absolute value. Relations and
-sections are computed only for such subspaces. All bounds below are for absolute
-values.
+\medskip\noindent\emph{Arithmetic.} All numbers are integers in signed types of $32$
+and $64$ bits. A form on $V$ with coefficients $v_1,\dots,v_d$ is packed into the
+$64$-bit integer $\sum_iv_i2^{15(d-i)}$. For $d\ge2$ the program aborts if some
+$|v_i|\ge2^{11}$. This never happened in the runs below. The test is applied first to
+the entries of the matrix and then to the coefficients of the forms. A form in
+$\cF_D$ is a sum of at most four coordinate forms with signs, so its coefficients are at
+most $4\cdot2047$ in absolute value before they are tested. Relations and sections are
+computed only for forms that have passed the test. We go through the dimensions in
+decreasing order and show that the entries of every section are below $2^{31}$. All bounds
+are for absolute values.
 \begin{itemize}
-\item Let $d\ge2$. The coefficients of a relation of at most five forms are at most
-$5\cdot2047<2^{14}$. If the packed value of a relation is zero, reduction modulo
+\item \emph{Relations, $d\ge2$.} The coefficients of a relation of at most five forms are at
+most $5\cdot2047<2^{14}$. If the packed value of a relation is zero, reduction modulo
 $2^{15}$ shows that its last coefficient is zero, and by repetition all are. The
 program tests whether twice a packed form equals the sum of the packed forms of a
-subset containing it. This holds exactly when the corresponding relation vanishes
-on $V$. Packed forms are below $2^{56}$ and the sums are below $2^{59}$.
-\item Let $d=3$. The entries of a section are at most
+subset of size at least three containing it. This holds exactly when the corresponding
+relation vanishes on $V$. Packed forms are below $2^{56}$, their doubles below $2^{57}$,
+and the sums below $2^{59}$.
+\item \emph{$d=4$.} Then $V=\QQ^4$ and all forms have coefficients in $\{-1,0,1\}$. So a
+relation has coefficients at most $5$, and a column of a section has at most two nonzero
+entries, each at most $5$. Its length is at most $\sqrt{50}$. Shortening does not
+increase lengths, so all later entries are at most $7$ and the $3\times3$ minors are at
+most $6\cdot7^3$.
+\item \emph{$d=3$.} The entries of a section are at most
 $M=2\cdot5\cdot2047^2<4.2\cdot10^7$ before its columns are shortened. A column has at most
-four entries, so its length is at most $2M$. Shortening does not increase
-lengths, so all later entries are at most $2M$. A sum or difference of two columns
-has entries at most $4M<1.7\cdot10^8<2^{31}$ and squared length at most
-$4(4M)^2<2^{63}$. The $2\times2$ minors are at most $2(2M)^2<2^{63}$.
-\item Let $d=4$. Then $V=\QQ^4$, and the columns of a section have two nonzero entries, each at
-most $5$. Their length is at most $\sqrt{50}$, so all later entries are at most
-$7$ and the $3\times3$ minors are at most $6\cdot7^3$.
-\item Let $d=2$. A section is a line with a single column, and its entries are at most $M$. The
-forms on it have values at most $4M<2^{31}$. For $d=1$ these values are used
+four entries, so its length is at most $2M$, and all later entries are at most $2M$.
+A sum or difference of two columns has entries at most $4M<1.7\cdot10^8<2^{31}$ and
+squared length at most $4(4M)^2<2^{63}$. The $2\times2$ minors are at most
+$2(2M)^2<2^{63}$.
+\item \emph{$d=2$.} A section is a line with a single column, and its entries are at most
+$M$. The forms on it have values at most $4M<2^{31}$. For $d=1$ these values are used
 without packing, and sums of five of them are far below $2^{63}$.
 \end{itemize}
-The case $k=3,4$ is similar with smaller numbers. Hence no overflow occurs.
+For $k=3,4$ the same argument applies, starting with $V=\QQ^{k-1}$ in place of $\QQ^4$.
+Hence no overflow occurs.
 
 \section{The computation}\label{s:run}
 
@@ -437,7 +453,7 @@ $(5,10)$ & 4 & 1 & 1 & 53 & 0\\
 \caption{Runs of \texttt{levels.cpp}. Subspaces are counted up to symmetry.
 States include the reported ones and are counted after the reductions of
 Section~\ref{s:prog}, so a subspace that is not discarded may have none. The run for $(5,11)$ took $73$ seconds
-with four threads. The counts do not depend on the number of
+with four threads on an Intel Haswell processor. The counts do not depend on the number of
 threads.}\label{tab:run}
 \end{table}
 
@@ -504,36 +520,58 @@ sum-free subsets of size $4$ ranges from $43$ to $84$.
 Suppose a $k$-bad set contains a sum-free subset of size $k-1$. By
 Lemma~\ref{l:forms} the rational numbers that extend it to a larger $k$-bad set lie
 in a finite list, computed from that subset. The set $A_{16}$ contains the sum-free
-set $\{-10,2,5,8,9\}$. The check of the resulting list in \texttt{extend.py} shows
+set $\{-10,-7,-6,-5,0\}$. The check of the resulting list in \texttt{extend.py} shows
 that no rational number can be added to $A_{16}$ without creating a sum-free subset
-of size $6$. A randomized search in intervals up to
-$[-26,26]$ found many $6$-bad sets of size $16$ and none of size $17$. This is
-no evidence that $l(17)=6$.
+of size $6$.
+
+\subsection*{The case $k=6$}
+We looked for larger $6$-bad sets by a local search, \texttt{hunt17.cpp} in~\cite{R}. It
+starts from $A_{16}$. Each round removes between two and seven random elements from the current set and
+keeps at least nine. If the rest has a sum-free subset of size $5$, random elements are added
+from the finite list computed as above, until no element can be added. The result
+replaces the current set if it is at most one element smaller, and otherwise with
+probability $1/50$. If it has fewer than eleven elements, the search returns to $A_{16}$.
+No interval for the entries is prescribed. The program uses $32$-bit integers. Two runs with different random seeds, with
+$285\,585$ and $284\,738$ rounds, found no set of size $17$. Both found the same $96$ sets
+of size $16$, up to multiplication by nonzero rationals. Divided by their greatest
+common divisors, these sets have entries of absolute value at most $14$. A separate
+script checks directly that they are $6$-bad. The list is in~\cite{R}. The write-up of~\cite{J}
+reports an exhaustive search: there are exactly $178$ $6$-bad sets of size $16$ in
+$\{-12,\dots,12\}$ and none of size $17$ in $\{-15,\dots,15\}$. Our list agrees with the
+first number: $89$ of the $96$ primitive sets have entries of absolute value at most $12$, and
+none of them equals its own negative. With their negatives they give $178$ sets. Proper
+multiples do not fit, because a multiple by $c\ge2$ of $16$ integers does not lie in
+$\{-12,\dots,12\}$. All this is evidence for $m(6)=16$ but no proof.
+
+By Theorem~\ref{t:main} every set of $17$ integers has a sum-free subset of size $5$. So
+if the search of Section~\ref{s:search} for $(k,N)=(6,17)$ reported nothing, $m(6)=16$
+would follow from Corollary~\ref{c:search} and Proposition~\ref{p:upper}. It has to branch over $\QQ^5$ with $101$ forms in
+$\cF_5$ instead of $39$ in $\cF_4$. We have not carried it out.
 
 \section{Checks}\label{s:checks}
 
 \begin{itemize}
 \item \emph{Other programs.} Four further programs, written separately,
 also find no $5$-bad set of size $11$. One of them uses a different
-reduction. Since every set of seven integers has a sum-free subset of
-size $4$, the complement of the first sum-free subset $B$ in $A$ contains a second
-one. By Lemma~\ref{l:forms} it is given by four forms in $\cF_4$. Up to the
-permutations of $B$ there are $3522$ choices that are not excluded at once, and
+reduction. Let $A$ be a $5$-bad set of eleven integers and $B\subseteq A$ a sum-free subset of size
+$4$. Then $A\setminus B$ has seven elements and contains a second sum-free subset of size
+$4$. By Lemma~\ref{l:forms} it is given by four forms in $\cF_4$. Up to the
+permutations of $B$ there are $3522$ choices without a relation that vanishes on all of $\QQ^4$, and
 the search starts from them. All programs
 use Lemma~\ref{l:forms}.
 \item \emph{Completeness on known sets.} The proof of Corollary~\ref{c:search}
 predicts more than the list of bad sets. Each bad set $A$ must be found from
-every sum-free $D$-element subset of $A$. Up to scaling there are
-$111$ such pairs for $(4,6)$ and $2197$ for $(5,10)$, computed directly from the
+every sum-free $D$-element subset $B$ of $A$. Up to multiplication by nonzero
+rationals there are $111$ such pairs $(A,B)$ for $(4,6)$ and $2197$ for $(5,10)$, computed directly from the
 bad sets found by brute force in $\{-40,\dots,40\}$ and $\{-20,\dots,20\}$. All of
 them were found. The $2255$ reports in Table~\ref{tab:run} are these $2197$ pairs
-and $58$ repetitions. If the sum-free subset is symmetric about $0$, both $A$ and
-$-A$ are reported on the same line. Several programs with
-deliberate errors produce the right list of sets but fail this test.
+and $58$ repetitions. In exactly $58$ of the pairs $B=-B$, and then both $A$ and $-A$
+are reported on the same line.
 \item \emph{Brute force.} Among subsets of $\{-24,\dots,24\}$ the $5$-bad
-sets of size $10$ are, up to scaling, the same $34$ sets.
-\item \emph{Extension.} None of the $34$ sets can be extended to a $5$-bad set
-of size $11$. By Theorem~\ref{t:ten} this gives Theorem~\ref{t:main} again.
+sets of size $10$ are, up to multiplication by nonzero rationals, the same $34$ sets.
+\item \emph{Extension.} By the finite check in \texttt{extend.py}, which uses
+Lemma~\ref{l:forms}, no rational number extends one of the $34$ sets to a $5$-bad set of
+size $11$. By Theorem~\ref{t:ten} this gives Theorem~\ref{t:main} again.
 \end{itemize}
 
 The programs, logs and a script that repeats these checks are available
@@ -561,6 +599,12 @@ Proc.\ Sympos.\ Pure Math.\ \textbf{8}, Amer.\ Math.\ Soc., 1965, 181--189.
 \bibitem{E73}
 P.~Erd\H{o}s, \emph{Problems and results on combinatorial number theory},
 in: A Survey of Combinatorial Theory, North-Holland, 1973, 117--138.
+\bibitem{G}
+Ghuffy1, \emph{Erd\H{o}s 790: matching order} (3 December 2026),
+\url{https://github.com/Ghuffy1/erdos790-jsp}.
+\bibitem{J}
+jartox11, \emph{Exact values $l(11)=\dots=l(16)=5$}, submission on Erd\H{o}s Problem \#790
+(21 December 2026), \url{https://erdosproblemaday.com/submission/4ewhpn}.
 \bibitem{K}
 J.~Kohlmeyer and L.~Kruer, \emph{Lean formalization of Korsky's bound for
 Erd\H{o}s Problem 790} (2026),

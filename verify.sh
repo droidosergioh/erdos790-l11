@@ -1,12 +1,13 @@
 #!/bin/bash
 # Rebuilds the programs and repeats the checks of the paper. Needs Linux, g++ with OpenMP and C++20, python3.
-# ./verify.sh        proof, controls and two independent programs (about 15 minutes on 4 cores)
-# ./verify.sh full   also the two slower independent programs (about 30 minutes more)
+# ./verify.sh        proof, controls and two independent programs
+# ./verify.sh full   also the two slower independent programs (about 15 minutes in all on 4 cores)
 FULL="${1:-}"; set -eu; cd "$(dirname "$0")"; B=$(mktemp -d); trap 'rm -rf "$B"' EXIT
 fail(){ echo "FAILED: $1"; exit 1; }
 O="-O3 -march=native -fopenmp"
 g++ -std=c++17 -w $O levels.cpp -o $B/levels; g++ -std=c++17 -w $O independent/fifth.cpp -o $B/fifth; g++ -std=c++20 -w -O3 independent/fourth.cpp -o $B/fourth
 echo "== direct checks of the listed sets"; python3 -I extend.py
+python3 -I search16/check.py search16/sets16.txt | tee $B/o; grep -q '^96 sets' $B/o || fail "sets of size 16"
 echo "== main proof: nothing may be reported"
 for a in "3 4" "4 7" "5 11"; do $B/levels $a > $B/o; grep RESULT $B/o; grep -q "isolated solutions=0, families=0" $B/o || fail "levels $a"; done
 echo "== controls: known sets, each found from every starting subset"

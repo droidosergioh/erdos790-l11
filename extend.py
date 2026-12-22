@@ -15,5 +15,7 @@ print('34 ten-element sets, none has a sum-free 5-subset; extendable:',[s for s 
 assert ext(ten[0][:9],5); print('control: a 9-element subset extends')
 six=[[-6,-5,-3,-2,-1,4],[-6,-4,-3,-2,-1,5],[-5,-4,-3,-2,1,2],[-5,-4,-2,-1,1,3],[-5,-1,1,2,3,4],[-4,-3,-2,-1,1,2],[-4,-2,-1,1,2,3],[-3,-2,-1,0,1,2]]
 assert all(bad(s,4) for s in six); print('8 six-element sets, none has a sum-free 4-subset; extendable:',[s for s in six if ext(s,4)])
+cnt=[sum(sf(T) for T in C(s,4)) for s in ten]; assert (min(cnt),max(cnt))==(43,84); print('sum-free 4-subsets per ten-element set: from',min(cnt),'to',max(cnt))
 A=[-10]+list(range(-7,6))+[8,9]
 assert len(A)==16 and bad(A,6) and not bad(A,5); print('16-element set',A,'has no sum-free 6-subset; extensions:',ext(A,6))
+assert next(T for T in C(A,5) if sf(T))==(-10,-7,-6,-5,0) and ext(A,6)==[]

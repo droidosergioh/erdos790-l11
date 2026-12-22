@@ -1,0 +1,8 @@
+Two runs of hunt17 with different seeds, two threads each
+$ ./hunt17 100 777
+rounds 285585 best 16
+size 16: 96 primitive sets, largest entry 14
+$ ./hunt17 100 424242
+rounds 284738 best 16
+size 16: 96 primitive sets, largest entry 14
+The two lists of sets are identical; see sets16.txt.

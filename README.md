@@ -1,6 +1,6 @@
 # Sum-free subsets of small sets of integers
 
-**Version 1.1, 22 December 2026.** Author: Sergio Hernandez Lopez (Accon Smart, Spain), ORCID [0009-0005-5391-1259](https://orcid.org/0009-0005-5391-1259). Start with [the paper](sumfree11.pdf) ([TeX source](sumfree11.tex)).
+**Version 1.2, 22 December 2026.** Author: Sergio Hernandez Lopez (Accon Smart, Spain), ORCID [0009-0005-5391-1259](https://orcid.org/0009-0005-5391-1259). Start with [the paper](sumfree11.pdf) ([TeX source](sumfree11.tex)).
 
 ## Result
 
@@ -34,6 +34,7 @@ Each run must end with `isolated solutions=0, families=0`. Compare with [the log
 - `levels.cpp`: the search of the paper.
 - `run_5_10.txt`: the 34 sets of ten integers. `extend.py`: direct checks of all listed sets.
 - `independent/`: four separately written programs for the same question.
+- `search16/`: 96 sets of 16 integers without a sum-free subset of size 6, and the local search that found them (a heuristic).
 - `pairs.py`, `brute/`: completeness test on known sets, and brute force in an interval.
 
 ## AI assistance
