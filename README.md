@@ -6,11 +6,16 @@
 
 A finite set of integers is *sum-free* here if no element is a sum of two or more distinct other elements. Zero and negative numbers are allowed. Let l(n) be the largest k such that every set of n integers has a sum-free subset of size k. This is the function in [Erdős problem #790](https://erdosproblemaday.com/problem/790).
 
-- **Every set of 11 integers has a sum-free subset of size 5.** This answers the question left open as (8) in the [working report on #790](https://erdosproblemaday.com/report/790).
+- **Every set of 11 integers has a sum-free subset of size 5.** This is the question left open as (8) in the [working report on #790](https://erdosproblemaday.com/report/790) of July 2026. It was answered first by jartox11, see below.
 - The 16-element set {-10, -7, -6, ..., 4, 5, 8, 9} has no sum-free subset of size 6. Hence **l(n) = 5 for 11 ≤ n ≤ 16**. The report had 4 ≤ l(n) ≤ 5 for 11 ≤ n ≤ 14.
 - Up to scaling there are exactly 34 sets of ten integers without a sum-free subset of size 5.
 
 The lower bound is computer-assisted: the paper reduces it to a finite search and proves that the search is exhaustive. The growth of l(n), which is the main question of #790, is not addressed. The proof has not been formalized in Lean.
+
+## Priority and related work
+
+- **jartox11** submitted the same values, l(n) = 5 for 11 ≤ n ≤ 16, on [21 December 2026](https://erdosproblemaday.com/submission/4ewhpn), about 19 hours before [our submission](https://erdosproblemaday.com/submission/8ng8j9) of 22 December. Their proof uses a different exact method and covers real numbers: [write-up](https://github.com/jartox11/erdos-mining/blob/main/problems/790/WRITEUP.md). We did not know of it when we did this work. The result here is an independent confirmation, not the first proof.
+- The growth of l(n): a lower bound of order n/(log n)² is due to S. Korsky ([Lean formalization](https://github.com/JENW1N/erdos790-lean)). A [public repository](https://github.com/Ghuffy1/erdos790-jsp) of 3 December 2026 claims the matching upper bound. We have not checked that claim.
 
 ## Reproduction
 
